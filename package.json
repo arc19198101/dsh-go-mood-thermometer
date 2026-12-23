@@ -1,0 +1,98 @@
+{
+  "name": "dsh-go-mood-thermometer",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "心情温度计",
+      "en": "Mood Thermometer"
+    },
+    "icon": "heart",
+    "wants": [],
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "log-mood",
+          "label": {
+            "zh": "心情",
+            "en": "Mood"
+          },
+          "icon": "sparkle"
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "moodStrip",
+          "icon": "heart",
+          "panel": "mood"
+        }
+      ],
+      "panels": [
+        {
+          "id": "mood",
+          "title": {
+            "zh": "心情记录",
+            "en": "Mood log"
+          },
+          "icon": "heart",
+          "placement": [
+            "features",
+            "session.tab"
+          ]
+        },
+        {
+          "id": "token",
+          "title": {
+            "zh": "Token 用量",
+            "en": "Token usage"
+          },
+          "icon": "chart",
+          "placement": [
+            "plugin"
+          ]
+        },
+        {
+          "id": "water",
+          "title": {
+            "zh": "今日喝水",
+            "en": "Water today"
+          },
+          "icon": "heart",
+          "placement": [
+            "plugin"
+          ]
+        },
+        {
+          "id": "book",
+          "title": {
+            "zh": "记账",
+            "en": "Ledger"
+          },
+          "icon": "wallet",
+          "placement": [
+            "plugin"
+          ]
+        }
+      ]
+    }
+  },
+  "description": "心情温度计：一个安静的自我观察者。记录每天心情、看连续打卡与趋势曲线，还能切换时间段查看输入/缓存命中/输出的 Token 用量与占比。",
+  "license": "MIT",
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ]
+}
